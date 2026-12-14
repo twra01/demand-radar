@@ -159,6 +159,7 @@ footer p{margin:0 0 6px}footer .upd{font-weight:700;color:var(--ink)}
 .riskbar.empty .rk-ic{opacity:.55}
 .riskbar .rk-e,.bzbar .bz-e{margin:0;font-size:13px;color:var(--ink2);text-align:left}
 .riskbar.empty .rk-n{text-align:left}
+.bzbar .bz-t{display:block;width:100%;margin:6px 0 2px;padding:6px 10px;border:1px solid var(--bz);border-radius:8px;background:transparent;color:var(--bz);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
 .bzbar .bz-n{display:block;margin:8px 0 0;font-size:11px;color:var(--ink2);opacity:.85}
 .cal{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
 .dows{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--panel);border-bottom:1px solid var(--line)}
@@ -1177,9 +1178,13 @@ function renderBuzz(){
   const box=document.getElementById('bzbar'); if(!box) return;
   const day=n=>{const d=new Date(todayISO); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10);}, lo7=day(7), lo30=day(30);
   const H='<span class="bz-h">최근 여행 방송 송출 목적지 <em>최근 1개월</em></span>';
-  const L=CAL.map((c,i)=>({c,i})).filter(({c})=>c.buzz&&!CAL_HIDE.has(c.c)&&c.s>=lo30&&c.s<=todayISO).sort((a,b)=>b.c.s.localeCompare(a.c.s)).slice(0,10);
-  if(!L.length){ box.innerHTML=H+'<p class="bz-e">기사로 확인된 취항 도시 여행 방송이 없습니다.</p><p class="bz-n">※ 찾은 범위 안의 결과이며, 방송이 없었다는 뜻은 아닙니다. 화제성이나 수요에 미친 영향은 확인된 것이 아닙니다.</p>'; box.hidden=false; return; }
-  box.innerHTML=H+L.map(({c,i})=>`<div class="bz-i${c.s<lo7?' old':''}"><button type="button" class="bzc" data-ci="${i}">${esc(c.c)} · ${esc(c.ttl)} <small>${md(c.s)}${c.s>=lo7?' · 지난 7일':''}</small></button>${c.src?`<a href="${esc(c.src)}" target="_blank" rel="noopener noreferrer">출처</a>`:''}</div>`).join('')+'<p class="bz-n">※ 기사로 확인된 국내 여행 방송의 목적지만 기록한 것으로, 화제성이나 수요에 미친 영향은 확인된 것이 아닙니다. 찾은 범위 안의 목록입니다.</p>';
+  const L=CAL.map((c,i)=>({c,i})).filter(({c})=>c.buzz&&!CAL_HIDE.has(c.c)&&c.s>=lo30&&c.s<=todayISO).sort((a,b)=>b.c.s.localeCompare(a.c.s));
+  if(!L.length){ box.innerHTML=H+'<p class="bz-e">기사로 확인된 취항 도시 여행 방송이 없습니다.</p><p class="bz-n">※ 찾은 범위 안의 결과이며, 방송이 없었다는 뜻은 아닙니다. 화제성이나 수요에 미친 영향은 확인된 것이 아닙니다. 방영일이 최근 1개월(30일) 이내인 것만 노출됩니다.</p>'; box.hidden=false; return; }
+  const rows=L.map(({c,i})=>`<div class="bz-i${c.s<lo7?' old':''}"><button type="button" class="bzc" data-ci="${i}">${esc(c.c)} · ${esc(c.ttl)} <small>${md(c.s)}${c.s>=lo7?' · 지난 7일':''}</small></button>${c.src?`<a href="${esc(c.src)}" target="_blank" rel="noopener noreferrer">출처</a>`:''}</div>`);
+  const more=rows.length-4, lab=o=>o?'접기 ▲':`더보기 ${more}건 ▼`;
+  box.innerHTML=H+rows.slice(0,4).join('')+(more>0?`<div id="bz-more" hidden>${rows.slice(4).join('')}</div><button type="button" class="bz-t" aria-expanded="false" aria-controls="bz-more">${lab(false)}</button>`:'')+'<p class="bz-n">※ 기사로 확인된 국내 여행 방송의 목적지만 기록한 것으로, 화제성이나 수요에 미친 영향은 확인된 것이 아닙니다. 찾은 범위 안의 목록입니다. 방영일이 최근 1개월(30일) 이내인 것만 노출됩니다.</p>';
+  const t=box.querySelector('.bz-t');
+  if(t) t.onclick=()=>{const m=box.querySelector('#bz-more'), o=m.hidden; m.hidden=!o; t.setAttribute('aria-expanded',o); t.textContent=lab(o);};
   box.hidden=false; }
 renderBuzz();
 
