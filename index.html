@@ -957,8 +957,7 @@ function renderHot(){
   const el=document.getElementById('hot'); if(!el) return;
   const L=EV.filter(e=>e.hot&&e.hot>=todayISO&&e.end>=todayISO).sort((a,b)=>a.start.localeCompare(b.start));
   el.hidden=!L.length; if(!L.length) return;
-  const until=md(L.map(e=>e.hot).sort().slice(-1)[0]);
-  el.innerHTML=`<div class="spot-h"><b><em>NEW</em> 신규 추가 주요 행사</b><span>${until}까지 임시 노출 · 누르면 아래 목록에서 찾아 줍니다</span></div><div class="spot-g">`+
+  el.innerHTML=`<div class="spot-h"><b><em>NEW</em> 신규 추가 주요 행사</b><span>누르면 아래 목록에서 찾아 줍니다</span></div><div class="spot-g">`+
     L.map(e=>`<button type="button" class="sp" data-id="${e.id}"><span class="sps">${starHTML(e.stars)}<em>${e.stars.toFixed(1)}</em></span><b>${esc(e.name)} · ${esc(e.city)}</b><small>${esc(e.hotDates||dateText(e))}</small><small>${esc(e.venue||'')}</small><small class="dd">D-${Math.round((U(e.start)-U(todayISO))/864e5)}</small></button>`).join('')+'</div>';
   el.querySelectorAll('.sp').forEach(b=>b.onclick=()=>{ const e=EV.find(x=>x.id===+b.dataset.id), q=e.tour||e.name; document.getElementById('q').value=q; state.q=q; state.open.add(e.id); if(e.tour) state.gopen.add(e.tour); render();
     const r=document.querySelector(`#list button.row[data-id="${e.id}"]`)||document.getElementById('list'); r.scrollIntoView({behavior:'smooth',block:'center'}); });
