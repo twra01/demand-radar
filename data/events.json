@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-16",
  "events": [
   {
    "id": 0,
@@ -3307,7 +3307,7 @@
    "name": "트와이스 콘서트",
    "kind": "콘서트",
    "area": "도쿄",
-   "venue": "국립경기장",
+   "venue": "MUFG 스타디움(일본 국립경기장)",
    "start": "2026-04-25",
    "end": "2026-04-28",
    "size": 80000,
@@ -3333,7 +3333,8 @@
    "lock": false,
    "pct": 80.4,
    "sizeKnown": true,
-   "conf": "확인됨"
+   "conf": "확인됨",
+   "cap": 70000
   },
   {
    "id": 104,
@@ -15636,10 +15637,10 @@
    "region": "동남아",
    "city": "쿠알라룸푸르",
    "tier": "C",
-   "venue": "부킷잘릴 국립경기장",
+   "venue": "MUFG 스타디움(일본 국립경기장)",
    "start": "2026-11-19",
    "end": "2026-11-20",
-   "size": null,
+   "size": 140000,
    "interest": "중간",
    "note": "4월 일정이 11월로 연기. 규모 미확인",
    "source": "https://says.com/my/entertainment/my-chemical-romance-kuala-lumpur-new-dates",
@@ -15652,14 +15653,16 @@
    "impact": "",
    "origins": [],
    "nroutes": 0,
-   "stars": 1.5,
+   "stars": 2.5,
    "score": {
-    "size": null,
+    "size": 28.6,
     "interest": 15,
     "fit": 0,
     "dur": 5
    },
-   "pct": 33.3
+   "pct": 48.6,
+   "cap": 70000,
+   "est": true
   },
   {
    "kind": "콘서트",
@@ -22631,6 +22634,125 @@
     "dur": 2.5
    },
    "pct": 47.5
+  },
+  {
+   "region": "일본",
+   "name": "BTS 월드투어 ARIRANG",
+   "kind": "콘서트",
+   "tier": "A",
+   "interest": "높음",
+   "impact": "전 세계",
+   "source": "https://bts-official.jp/news/c97a832ac90b",
+   "conf": "확인됨",
+   "added": "2026-12-16",
+   "hot": "2027-01-16",
+   "city": "삿포로",
+   "venue": "삿포로돔",
+   "start": "2027-03-27",
+   "end": "2027-03-28",
+   "hotDates": "3/27·28 (2회)",
+   "note": "3/27·28 2회(12/14 일본 공식 발표 추가 공연)",
+   "id": 660,
+   "area": "삿포로",
+   "lock": false,
+   "foreign": "",
+   "origins": [
+    "ICN",
+    "PUS"
+   ],
+   "nroutes": 2,
+   "tour": "BTS",
+   "cap": 54000,
+   "size": 108000,
+   "est": true,
+   "stars": 4.0,
+   "score": {
+    "size": 27.1,
+    "interest": 25,
+    "fit": 19,
+    "dur": 5
+   },
+   "pct": 76.1
+  },
+  {
+   "region": "일본",
+   "name": "BTS 월드투어 ARIRANG",
+   "kind": "콘서트",
+   "tier": "A",
+   "interest": "높음",
+   "impact": "전 세계",
+   "source": "https://bts-official.jp/news/c97a832ac90b",
+   "conf": "확인됨",
+   "added": "2026-12-16",
+   "hot": "2027-01-16",
+   "city": "도쿄",
+   "venue": "MUFG 스타디움(일본 국립경기장)",
+   "start": "2027-04-08",
+   "end": "2027-04-11",
+   "size": 210000,
+   "est": true,
+   "hotDates": "4/8·10·11 (3회)",
+   "note": "4/8·10·11 3회(12/14 일본 공식 발표 추가 공연). 4/9는 공연 없음",
+   "id": 661,
+   "area": "도쿄",
+   "lock": false,
+   "foreign": "",
+   "origins": [
+    "ICN",
+    "TAE",
+    "PUS"
+   ],
+   "nroutes": 3,
+   "tour": "BTS",
+   "cap": 70000,
+   "stars": 4.5,
+   "score": {
+    "size": 31.0,
+    "interest": 25,
+    "fit": 20,
+    "dur": 10
+   },
+   "pct": 86.0
+  },
+  {
+   "region": "일본",
+   "name": "BTS 월드투어 ARIRANG",
+   "kind": "콘서트",
+   "tier": "A",
+   "interest": "높음",
+   "impact": "전 세계",
+   "source": "https://bts-official.jp/news/c97a832ac90b",
+   "conf": "확인됨",
+   "added": "2026-12-16",
+   "hot": "2027-01-16",
+   "city": "도쿄",
+   "venue": "MUFG 스타디움(일본 국립경기장)",
+   "start": "2027-04-24",
+   "end": "2027-04-28",
+   "size": 280000,
+   "est": true,
+   "hotDates": "4/24·25·27·28 (4회)",
+   "note": "4/24·25·27·28 4회. 4/28이 월드투어 마지막 공연(12/14 일본 공식 발표). 4/26은 공연 없음",
+   "id": 662,
+   "area": "도쿄",
+   "lock": false,
+   "foreign": "",
+   "origins": [
+    "ICN",
+    "TAE",
+    "PUS"
+   ],
+   "nroutes": 3,
+   "tour": "BTS",
+   "cap": 70000,
+   "stars": 4.5,
+   "score": {
+    "size": 32.6,
+    "interest": 25,
+    "fit": 20,
+    "dur": 10
+   },
+   "pct": 87.6
   }
  ],
  "routes": [
